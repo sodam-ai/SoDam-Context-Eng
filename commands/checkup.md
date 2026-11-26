@@ -30,12 +30,14 @@ description: AI 사용설명서(CLAUDE.md·AGENTS.md) 건강검진 — 군더더
    node "${CLAUDE_PLUGIN_ROOT}/lib/checkup-cli.mjs" "<설명서 파일의 절대경로>"
    ```
    - `CLAUDE.md`는 줄 수로, `AGENTS.md`는 바이트(용량)로 잽니다(파일 종류는 도구가 자동 판단).
-   - **코덱스(`AGENTS.md`)는 단일 파일이 아니라 '병합 체인'**(상위 폴더들 + 글로벌 `~/.codex`)을 합쳐 읽습니다. `AGENTS.md`가 있으면 병합 도구도 함께 돌려 **합산 용량(32KiB 한도)**과 **상위에 설명서가 더 있는지**를 확인하세요(출력엔 내용 없이 경로·바이트만 — T1 안전):
+   - **코덱스(`AGENTS.md`)는 단일 파일이 아니라 '병합 체인'**(글로벌 `~/.codex` + 프로젝트 최상위부터 현재 폴더까지, 폴더마다 1개)을 합쳐 읽습니다. `AGENTS.md`나 `AGENTS.override.md`가 있으면 병합 도구도 함께 돌려 **합산 용량(32KiB 한도)**과 **상위에 설명서가 더 있는지**를 확인하세요(출력엔 내용 없이 경로·바이트만 — T1 안전):
      ```
      node "${CLAUDE_PLUGIN_ROOT}/lib/codex-merge.mjs" "<프로젝트 폴더 절대경로>"
      ```
      결과의 `files`(체인 목록)·`totalBytes`·`overLimit`을 쉬운 한국어로 안내합니다 — "상위 폴더·글로벌 설명서까지 합쳐 N바이트(한글은 글자당 3바이트라 글자 수보다 큼)". 한도를 넘으면 가까운 폴더 규칙이 잘릴 수 있다고 알려주세요.
-     결과에 `configOverride.found === true`가 있으면 반드시 다음 경고를 추가하세요: "⚠️ `config.toml`에 `model_instructions_file` 설정이 감지됐어요. 이 경우 `AGENTS.md`가 아닌 다른 파일이 AI에 전달될 수 있어요 — `AGENTS.md`를 직접 수정해도 반영이 안 될 수 있어요."
+     `totalBytes`는 디스크의 파일 크기 합이라 실제로 실리는 양과 조금 다를 수 있어요. 코덱스 설정의 대체 파일 이름·사용자 지정 한도는 이 도구가 아직 읽지 않으므로, "코덱스가 실제로 읽는 내용과 완전히 같다"고 말하지 않습니다.
+     결과의 `shadowed`에 경로가 있으면 알려주세요: "같은 폴더의 `AGENTS.override.md` 때문에 코덱스는 이 파일을 읽지 않아요." (해당 `AGENTS.md`를 고쳐도 코덱스에는 반영되지 않습니다.)
+     결과에 `configOverride.found === true`가 있으면 반드시 다음 안내를 추가하세요: "⚠️ `config.toml`에 `model_instructions_file` 설정이 있어요. 코덱스의 기본 지시를 바꾸는 설정이에요. `AGENTS.md`가 함께 어떻게 적용되는지는 이 도구가 확인하지 못했으니, 직접 확인해 보세요."
 3. **결과(JSON)를 쉬운 한국어 리포트로** 바꿔 보여줍니다.
 
 ## 리포트 형식 (JSON → 사람 말)
