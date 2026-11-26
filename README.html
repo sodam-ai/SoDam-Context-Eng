@@ -469,17 +469,14 @@ Enter.</li>
 <li>검진에서 문제가 나오면 <code>/sodam-context:treat</code> 입력.</li>
 <li><strong>백업을 먼저</strong> 뜨고, <strong>무엇을 바꿀지
 미리보기</strong>를 보여줘요.</li>
-<li><strong><code>네</code></strong> 라고 해야만 실제로 고칩니다(중복
-줄·불필요한 빈 줄 정리).</li>
+<li><strong><code>네</code></strong> 라고 해야만 실제로 고칩니다. 자동으로 고치는 것은 <strong>불필요한 빈 줄</strong>뿐이고, 반복되는 줄은 <strong>번호만 알려 드려요</strong>(직접 판단하세요).</li>
 <li><strong>되돌리기(restore)</strong> 지원 — 마음에 안 들면 백업으로
 복구.</li>
 <li><strong>안전·금지 규칙 줄</strong>(예: “절대”, “never”, “비밀번호
 금지”)은 <strong>자동으로 보존</strong>합니다(지우지 않아요).</li>
 </ol>
 <blockquote>
-<p>⚠️ 처방은 실제 세션 라이브 검증까지 완료됐습니다(안전키워드 100%
-보존·되돌리기 정확성 확인). 그래도 처음 쓸 땐 중요한 파일은 따로 복사해
-두는 걸 권장합니다.</p>
+<p>⚠️ <strong>2026-11-27 이전 버전으로 처방한 적이 있다면</strong>, <code>.sodamcontext/backups/</code>의 백업과 지금 파일을 비교해 주세요. 이전 버전은 필요한 줄까지 지울 수 있었습니다. 지금은 빈 줄만 자동으로 정리합니다.</p>
 </blockquote>
 <h3 id="6-4-깊은-검진선택-기능--white_check_mark-작동">6-4. 깊은
 검진(선택 기능) — <code>✅ 작동</code></h3>
@@ -564,7 +561,7 @@ Enter.</li>
 <tr>
 <td><code>/sodam-context:treat</code></td>
 <td>처방(다듬기)</td>
-<td>백업→미리보기→확인 후 중복·빈줄 정리(되돌리기 지원)</td>
+<td>백업→미리보기→확인 후 빈 줄 정리·반복 줄 안내(되돌리기 지원)</td>
 <td>✅ 작동</td>
 </tr>
 <tr>
@@ -602,6 +599,13 @@ Enter.</li>
 <details>
 <summary><b>📋 눌러서 펼치기 — 버전별 변경 이력</b></summary>
 
+<p><strong>0.1.0 이후 (진행 중, 2026-11-27) — 중요</strong></p>
+<ul>
+<li><strong>처방이 필요한 줄까지 지우던 문제를 고쳤어요:</strong> 이전 처방은 앞에 나온 것과 글자가 같은 줄을 중복으로 보고 지워서 코드블록 표시, 명령어, 표의 머리줄, 다른 항목의 절차가 사라질 수 있었습니다. 이제 내용이 있는 줄은 그대로 두고, 불필요한 빈 줄만 정리하며 반복되는 줄은 번호로 알려 드립니다.</li>
+<li><strong>처방하는 파일을 더 조심스럽게 골라요:</strong> <code>CLAUDE.md</code>·<code>AGENTS.md</code>만 처방합니다. 링크 파일과 UTF-8이 아닌 파일은 처리하지 않아요. 이전에는 옛 한글 인코딩 파일의 글자가 깨질 수 있었습니다.</li>
+<li><strong>예전에 처방을 쓰셨다면:</strong> 프로젝트의 <code>.sodamcontext/backups/</code>에 있는 백업과 지금 파일을 비교해 주세요. 빠진 내용이 있으면 백업에서 되돌릴 수 있습니다.</li>
+<li><strong>저장 전 검사를 고쳤어요:</strong> Windows 줄바꿈 파일을 여러 줄로 고칠 때 검사가 실행되지 않을 수 있었습니다. 또 긴 설명서를 더 작게 만드는 저장은 이제 길이 때문에 막지 않습니다.</li>
+</ul>
 <p><strong>0.1.0 이후 (진행 중, 2026-11-26)</strong></p>
 <ul>
 <li><strong>긴 설명서를 놓치던 문제를 고쳤어요:</strong> <code>CLAUDE.md</code>에 <code>@AGENTS.md</code> 한 줄만 두고 <code>AGENTS.md</code>를 불러오는 구성에서는, 설명서가 길어도 “길이 문제 없음”으로 나올 수 있었습니다. 이제 같은 폴더의 <code>AGENTS.md</code>를 불러오면 두 파일의 줄 수를 합쳐서 확인합니다(다른 위치의 문서까지 합치지는 않습니다).</li>

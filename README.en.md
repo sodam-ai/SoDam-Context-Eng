@@ -175,7 +175,7 @@ This tool is **not a program you launch directly** — it works when you **call 
 4. **Restore is supported** — roll back to the backup if you don't like it.
 5. **Safety/forbidden rule lines** (e.g. "never", "no passwords") are **auto-preserved** (never removed).
 
-> ⚠️ Treatment has been verified with live, real-session testing (safe-keyword preservation and restore accuracy confirmed). Still, for your first use, keep a copy of important files.
+> ⚠️ **If you used treatment in a version before 2026-11-27**, compare your file with the backup in `.sodamcontext/backups/`. Those versions could delete lines you need. It now tidies blank lines only.
 
 ### 6-4. Deep Checkup (optional) — `✅ Works`
 
@@ -228,6 +228,13 @@ evaluate.
 
 <details>
 <summary><b>📋 Click to expand — version history</b></summary>
+
+**After 0.1.0 (in progress, 2026-11-27) — important**
+
+- **Fixed treatment deleting lines you need:** the old treatment removed lines whose text had appeared earlier, so code fences, commands, table header rows or steps under another heading could disappear. Lines with content are now kept: only unnecessary blank lines are tidied, and repeated lines are reported by number.
+- **More careful about which files are treated:** only `CLAUDE.md` and `AGENTS.md`. Linked files and files that are not UTF-8 are left alone; before, text in a file with a legacy Korean encoding could be garbled.
+- **If you used treatment before:** compare your file with the backup in your project's `.sodamcontext/backups/`. If something is missing, restore it from the backup.
+- **Fixed the check that runs before saving:** it could fail to run on multi-line edits to files with Windows line endings. Saves that make a long manual smaller are also no longer blocked for length.
 
 **After 0.1.0 (in progress, 2026-11-26)**
 
