@@ -77,8 +77,8 @@ SoDamContext/
 │   ├── path-safety.mjs           ← 민감 경로(.ssh·.aws 등) 쓰기/복원 차단, 심볼릭링크 해석
 │   ├── sync-check.mjs            ← 두 설명서 안전규칙 불일치 리포트(읽기전용)
 │   ├── intake-verify.mjs         ← 생성 텍스트 안전 검증(쓰기 전 게이트)
-│   ├── treat.mjs                 ← 처방(중복제거·빈줄압축·안전키워드 보존)
-│   ├── treat-verify.mjs          ← 처방 회귀검증(안전키워드 100% 보존)
+│   ├── treat.mjs                 ← 처방(빈 줄 압축만 · 반복 줄은 번호 안내)
+│   ├── treat-verify.mjs          ← 처방 회귀검증(내용 줄 100% 동일 + 안전키워드 보존)
 │   ├── backup.mjs                ← 원자적 백업·복구(.gitignore 자동·Harness 위임/폴백)
 │   ├── checkup-freshness.mjs     ← 정기 점검 알림(30일 경과 시 안내, Phase3)
 │   ├── checkup-history.mjs       ← 검진 이력 축적(.jsonl, 점수·개수만·원문 없음, Phase3)

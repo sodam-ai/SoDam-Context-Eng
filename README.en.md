@@ -171,7 +171,7 @@ This tool is **not a program you launch directly** — it works when you **call 
 
 1. When the checkup finds problems, type `/sodam-context:treat`.
 2. It **backs up first** and shows a **preview of what it will change**.
-3. It edits **only after you say `yes`** (removes duplicate lines / unnecessary blank lines).
+3. It edits **only after you say `yes`**. It automatically removes only **unnecessary blank lines**; repeated lines are **only reported by line number** for you to judge.
 4. **Restore is supported** — roll back to the backup if you don't like it.
 5. **Safety/forbidden rule lines** (e.g. "never", "no passwords") are **auto-preserved** (never removed).
 
@@ -215,7 +215,7 @@ evaluate.
 |---|---|---|---|
 | `/sodam-context:checkup` | Checkup | Checks bloat, duplication, staleness/unrefined ("suspect"), wholesale paste-ins (confirmed), secrets, size → plain report (includes freshness reminder & reference score) | ✅ Works |
 | `/sodam-context:intake` | Intake | Creates a small manual via questions when none exists | ✅ Works |
-| `/sodam-context:treat` | Treat | Backup → preview → after confirmation, tidies duplicates/blank lines (restore supported) | ✅ Works |
+| `/sodam-context:treat` | Treat | Backup → preview → after confirmation, tidies blank lines and reports repeated lines (restore supported) | ✅ Works |
 | `/sodam-context:sync` | Sync | Finds safety rules present in only one of the two manuals and reports the line numbers (does not merge). Slash command only, no natural-language trigger | ✅ Works |
 | (Prevention) | Prevent | Blocks secrets / excess length before saving | ✅ Works (confirmed live in a real session on 2026-07-17, including the confirmation prompt actually firing) |
 | `/sodam-context:checkup-deep` | Deep checkup (optional) | AI directly judges 5 items rules can't catch (conflicts, blind references, missing examples, bloat, RE-scope gaps) — asks for consent every time, uses more tokens | ✅ Works (verified live 2026-08-03) |
