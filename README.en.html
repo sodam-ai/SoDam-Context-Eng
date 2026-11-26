@@ -632,6 +632,13 @@ check”, etc.) — that’s always been true and still works.</p>
 <details>
 <summary><b>📋 Click to expand — version history</b></summary>
 
+<p><strong>After 0.1.0 (in progress, 2026-11-26)</strong></p>
+<ul>
+<li><strong>Fixed long manuals slipping through:</strong> when <code>CLAUDE.md</code> only pulled in <code>AGENTS.md</code> with an <code>@AGENTS.md</code> line, a long manual could be reported as having no length problem. When the <code>AGENTS.md</code> in the same folder is imported, both files' line counts are now added together (documents elsewhere are not included).</li>
+<li><strong>Brought the Codex manual checkup closer to documented behavior:</strong> only one manual per folder is counted (<code>AGENTS.override.md</code> first), and manuals from folders above the project are no longer mixed in. Settings are read only from their expected locations, and an uncertain warning now asks you to verify it yourself. Custom size limits and fallback file names in Codex settings are not read yet.</li>
+<li><strong>Still open:</strong> a one-line triple-backtick span can be mistaken for a long code block. We tried to fix it, but the fix introduced other errors, so the original behavior is kept for now.</li>
+<li><code>npm test</code> <strong>223</strong> and <code>selftest</code> 74 all pass, including regression tests (on the Windows development machine).</li>
+</ul>
 <p><strong>After 0.1.0 (in progress, 2026-09-01)</strong></p>
 <ul>
 <li><strong>Added a fix-command pointer to the size-limit save

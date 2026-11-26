@@ -229,6 +229,13 @@ evaluate.
 <details>
 <summary><b>📋 Click to expand — version history</b></summary>
 
+**After 0.1.0 (in progress, 2026-11-26)**
+
+- **Fixed long manuals slipping through:** when `CLAUDE.md` only pulled in `AGENTS.md` with an `@AGENTS.md` line, a long manual could be reported as having no length problem. When the `AGENTS.md` in the same folder is imported, both files' line counts are now added together (documents elsewhere are not included).
+- **Brought the Codex manual checkup closer to documented behavior:** only one manual per folder is counted (`AGENTS.override.md` first), and manuals from folders above the project are no longer mixed in. Settings are read only from their expected locations, and an uncertain warning now asks you to verify it yourself. Custom size limits and fallback file names in Codex settings are not read yet.
+- **Still open:** a one-line triple-backtick span can be mistaken for a long code block. We tried to fix it, but the fix introduced other errors, so the original behavior is kept for now.
+- `npm test` **223** and `selftest` 74 all pass, including regression tests (on the Windows development machine).
+
 **After 0.1.0 (in progress, 2026-09-01)**
 
 - **Added a fix-command pointer to the size-limit save warning:** when a manual gets too long to save, the message only said "please shorten it" without pointing to this tool's own fix (`/sodam-context:treat`) command — leaving people stuck. It now also says "use this command and it'll shorten it safely, with a backup."
