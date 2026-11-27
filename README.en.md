@@ -6,7 +6,7 @@
 > New to computers or AI? That's fine. This document is written as **one step at a time**.
 
 > ⚠️ **Honest current status (as of 2026-07-18)**
-> - **Works (live-verified in real sessions):** Checkup · Intake · Treatment · Codex checkup · Sync (compare the two files) · Prevention (auto-block before saving) — **confirmed on both Claude Code and Codex** (since 2026-11-27 treatment does not change your manual and only reports repeated lines; this has not been checked in a new chat yet)
+> - **Works (live-verified in real sessions):** Checkup · Intake · Treatment · Codex checkup · Sync (compare the two files) · Prevention (auto-block before saving) — **confirmed on both Claude Code and Codex** (since 2026-11-27 treatment does not change your manual and only reports repeated lines; the report was checked in a new Claude Code chat on 2026-11-27, not on Codex)
 > - **Security hardening:** writes to sensitive locations (system/credential folders) are now automatically rejected
 > - **Code complete, CLI-verified (live session confirmation pending):** Freshness reminder (auto-notes how many days since the last checkup) · Reference health score — both are now automatically included in the checkup result, and their accuracy has been confirmed by unit tests and direct command-line runs. We just haven't yet confirmed these appear naturally in a real conversational checkup session.
 > - **⚠️ How you call this changed in Claude Code (2026-07-18):** natural language ("check my manual") used to occasionally find it; now it works **only** when you type the **exact slash command**, e.g. `/sodam-context:checkup` (a structural change made to remove ambiguity). **Codex is unaffected** — natural language still works exactly as before.
@@ -167,7 +167,7 @@ This tool is **not a program you launch directly** — it works when you **call 
 4. The AI **shows the content first** and asks "create it like this?" → only when you say **`yes`** are the files created.
 5. The result is **under 200 lines, 0 secrets**. Say `yes` to "shall I run a checkup too?" to also check it.
 
-### 6-3. Treatment (report only) — `✅ Automated tests pass (not yet checked in a new chat)`
+### 6-3. Treatment (report only) — `✅ Works (repeated-line report checked in a new Claude Code chat, 2026-11-27)`
 
 1. Type `/sodam-context:treat`. Treatment **does not change** your manual. It **only reports the line numbers of repeated lines**.
 2. Check whether each repeat is needed and edit **in your own editor**. Fix long content, overlapping rules and long code yourself too, as the checkup explains.
@@ -213,7 +213,7 @@ evaluate.
 |---|---|---|---|
 | `/sodam-context:checkup` | Checkup | Checks bloat, duplication, staleness/unrefined ("suspect"), wholesale paste-ins (confirmed), secrets, size → plain report (includes freshness reminder & reference score) | ✅ Works |
 | `/sodam-context:intake` | Intake | Creates a small manual via questions when none exists | ✅ Works |
-| `/sodam-context:treat` | Treat (report) | Reports repeated line numbers and restores earlier backups (does not change your manual) | ✅ Tests pass |
+| `/sodam-context:treat` | Treat (report) | Reports repeated line numbers and restores earlier backups (does not change your manual) | ✅ Works |
 | `/sodam-context:sync` | Sync | Finds safety rules present in only one of the two manuals and reports the line numbers (does not merge). Slash command only, no natural-language trigger | ✅ Works |
 | (Prevention) | Prevent | Blocks secrets / excess length before saving | ✅ Works (confirmed live in a real session on 2026-07-17, including the confirmation prompt actually firing) |
 | `/sodam-context:checkup-deep` | Deep checkup (optional) | AI directly judges 5 items rules can't catch (conflicts, blind references, missing examples, bloat, RE-scope gaps) — asks for consent every time, uses more tokens | ✅ Works (verified live 2026-08-03) |
