@@ -242,7 +242,7 @@ AI 사용설명서 건강검진 🩺</h1>
 늘어납니다.</li>
 <li><strong>SoDamContext</strong>는 그 설명서를 <strong>쉬운 한국어로
 건강검진</strong>하고, 없으면 <strong>쉬운 질문 몇 개로 작게
-만들어</strong> 주고, 문제가 있으면 <strong>안전하게 다듬어</strong>
+만들어</strong> 주고, 문제가 있으면 <strong>어떻게 고치면 되는지 알려</strong>
 줍니다.</li>
 <li>어려운 말은 숨깁니다(<code>CLAUDE.md</code> → <strong>“AI
 사용설명서”</strong>). “왜요?“라고 물으면 그때 진짜 이유를
@@ -466,7 +466,7 @@ Enter.</li>
 <h3 id="6-3-처방다듬기--white_check_mark-작동라이브-검증-완료">6-3.
 처방(다듬기) — <code>✅ 작동(라이브 검증 완료)</code></h3>
 <ol type="1">
-<li>검진에서 문제가 나오면 <code>/sodam-context:treat</code> 입력.</li>
+<li>불필요한 빈 줄을 정리하고 싶을 때 <code>/sodam-context:treat</code> 입력. <strong>긴 내용·겹치는 규칙·통째 붙여넣은 코드 같은 문제는 처방이 고치지 않아요</strong>(검진이 알려 주는 방법대로 직접 고치세요). 코드블록 표시나 일부 HTML·주석 표시가 처음 나온 줄부터 끝까지는 빈 줄도 손대지 않아서, 정리할 것이 없다고 나올 수 있어요.</li>
 <li><strong>백업을 먼저</strong> 뜨고, <strong>무엇을 바꿀지
 미리보기</strong>를 보여줘요.</li>
 <li><strong><code>네</code></strong> 라고 해야만 실제로 고칩니다. 자동으로 고치는 것은 <strong>불필요한 빈 줄</strong>뿐이고, 반복되는 줄은 <strong>번호만 알려 드려요</strong>(직접 판단하세요).</li>
@@ -510,8 +510,8 @@ Enter.</li>
 그때만 파일 생성.</strong> 묻지 않고 마음대로 만들지 않습니다.</li>
 <li><strong>처방:</strong> <strong>백업 먼저 → 미리보기 → 확인 →
 안전하게 쓰기</strong>(임시파일에 쓴 뒤 이름 바꾸기 방식이라, 도중에
-멈춰도 원본이 안 깨져요). 처방 뒤엔 파일이 <strong>더 작아져야</strong>
-성공으로 봅니다.</li>
+멈춰도 원본이 안 깨져요). 정리할 빈 줄이 있어 파일이 <strong>작아질 때만</strong>
+적용합니다.</li>
 <li><strong>코덱스(<code>AGENTS.md</code>):</strong> 코덱스는 상위
 폴더·전역 설명서까지 <strong>합쳐서</strong> 읽어요. 검진이 그
 <strong>합산 용량(32KiB 한도)</strong> 까지 확인합니다. (한글은 글자당

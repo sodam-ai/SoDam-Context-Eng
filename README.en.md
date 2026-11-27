@@ -41,7 +41,7 @@
 
 - AI coding tools (**Claude Code** · **Codex**) read a file called **`CLAUDE.md` / `AGENTS.md`** before they start working. That file is the **"AI manual"** — a note you write ahead of time saying "handle this project like this."
 - If that manual is **too long, contains a password/secret, or contradicts itself**, the AI gets confused, answers less accurately, and costs go up.
-- **SoDamContext** gives that manual a **health check in plain language**, **creates a small one** from a few easy questions if you don't have one, and **safely tidies** it when there are problems.
+- **SoDamContext** gives that manual a **health check in plain language**, **creates a small one** from a few easy questions if you don't have one, and **tells you how to fix** it when there are problems.
 - It hides jargon (`CLAUDE.md` → **"AI manual"**). Reply **"why?"** and it explains the real reason.
 
 > 💡 **One-line summary:** "A tool that helps you check and tidy the manual that makes AI understand your project — even if you can't code."
@@ -169,7 +169,7 @@ This tool is **not a program you launch directly** — it works when you **call 
 
 ### 6-3. Treatment (tidy) — `✅ Works (live-verified)`
 
-1. When the checkup finds problems, type `/sodam-context:treat`.
+1. Type `/sodam-context:treat` when you want to tidy unnecessary blank lines. **Treatment does not fix long content, overlapping rules or pasted code** (fix those yourself, as the checkup explains). From the first code-block marker or certain HTML/comment markers to the end of the file, even blank lines are left alone, so it may report nothing to tidy.
 2. It **backs up first** and shows a **preview of what it will change**.
 3. It edits **only after you say `yes`**. It automatically removes only **unnecessary blank lines**; repeated lines are **only reported by line number** for you to judge.
 4. **Restore is supported** — roll back to the backup if you don't like it.
@@ -201,7 +201,7 @@ evaluate.
 
 - **Checkup:** the tool **does not open your original file directly.** It runs an internal checker (`checkup-cli.mjs`) and reads **only the summary JSON**. So **secrets do not leak.** The report shows **"N problems" instead of a score**, and any secret is shown **masked**.
 - **Intake:** questions → **preview → "create it?" confirmation → only then writes.** It never creates files without asking.
-- **Treatment:** **backup first → preview → confirm → safe write** (writes to a temp file then renames, so your original isn't corrupted if it stops midway). After treatment, the file must be **smaller** to count as success.
+- **Treatment:** **backup first → preview → confirm → safe write** (writes to a temp file then renames, so your original isn't corrupted if it stops midway). It is applied **only when** there are blank lines to tidy, so the file gets smaller.
 - **Codex (`AGENTS.md`):** Codex reads the **merged chain** of parent-folder and global manuals. The checkup verifies that **combined size (32 KiB limit)** too. (Korean is 3 bytes per character, so byte size exceeds character count.)
 - **Freshness reminder:** every checkup records, per absolute file path, only "when was this last checked" as a timestamp (no content stored). The next checkup compares against that timestamp and only speaks up if it's been over 30 days. **There is no background alert** — comparison only happens the moment you run a checkup.
 - **Reference score:** it doesn't re-read the file to compute this — it uses the **problem counts** the checkup already found (confirmed problems −15 pts each, suspects −5 pts each, out of 100) and calculates on the spot. It's a fully transparent subtraction formula, so if you ask "why this score?", it can show its work.

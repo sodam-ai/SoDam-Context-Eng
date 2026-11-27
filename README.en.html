@@ -247,8 +247,8 @@ contradicts itself</strong>, the AI gets confused, answers less
 accurately, and costs go up.</li>
 <li><strong>SoDamContext</strong> gives that manual a <strong>health
 check in plain language</strong>, <strong>creates a small one</strong>
-from a few easy questions if you don’t have one, and <strong>safely
-tidies</strong> it when there are problems.</li>
+from a few easy questions if you don’t have one, and <strong>tells you
+how to fix</strong> it when there are problems.</li>
 <li>It hides jargon (<code>CLAUDE.md</code> → <strong>“AI
 manual”</strong>). Reply <strong>“why?”</strong> and it explains the
 real reason.</li>
@@ -481,8 +481,7 @@ the files created.</li>
 <h3 id="6-3-treatment-tidy--white_check_mark-works-live-verified">6-3.
 Treatment (tidy) — <code>✅ Works (live-verified)</code></h3>
 <ol type="1">
-<li>When the checkup finds problems, type
-<code>/sodam-context:treat</code>.</li>
+<li>Type <code>/sodam-context:treat</code> when you want to tidy unnecessary blank lines. <strong>Treatment does not fix long content, overlapping rules or pasted code</strong> (fix those yourself, as the checkup explains). From the first code-block marker or certain HTML/comment markers to the end of the file, even blank lines are left alone, so it may report nothing to tidy.</li>
 <li>It <strong>backs up first</strong> and shows a <strong>preview of
 what it will change</strong>.</li>
 <li>It edits <strong>only after you say <code>yes</code></strong>. It automatically removes only <strong>unnecessary blank lines</strong>; repeated lines are <strong>only reported by line number</strong> for you to judge.</li>
@@ -531,8 +530,8 @@ confirmation → only then writes.</strong> It never creates files without
 asking.</li>
 <li><strong>Treatment:</strong> <strong>backup first → preview → confirm
 → safe write</strong> (writes to a temp file then renames, so your
-original isn’t corrupted if it stops midway). After treatment, the file
-must be <strong>smaller</strong> to count as success.</li>
+original isn’t corrupted if it stops midway). It is applied <strong>only
+when</strong> there are blank lines to tidy, so the file gets smaller.</li>
 <li><strong>Codex (<code>AGENTS.md</code>):</strong> Codex reads the
 <strong>merged chain</strong> of parent-folder and global manuals. The
 checkup verifies that <strong>combined size (32 KiB limit)</strong> too.

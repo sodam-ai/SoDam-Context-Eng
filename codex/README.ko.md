@@ -89,7 +89,7 @@ Codex는 프로젝트 루트의 `AGENTS.md` 파일을 자동으로 읽습니다.
 
 - 건강검진 — 설명서 문제점 점검 (commands/checkup.md)
 - 깊은 검진 — 규칙으로 못 잡는 문제(모순·낡음 등)까지 AI가 직접 판단, 선택 기능 (commands/checkup-deep.md)
-- 처방 — 발견한 문제 안전하게 다듬기 (commands/treat.md)
+- 처방 — 백업 후 불필요한 빈 줄 정리·반복 줄 안내 (commands/treat.md)
 - 문진 — 설명서 처음부터 만들기 (commands/intake.md)
 - 동기화 점검 — CLAUDE.md·AGENTS.md 안전 규칙 차이 확인 (commands/sync.md)
 ```
