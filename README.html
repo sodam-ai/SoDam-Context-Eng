@@ -188,7 +188,7 @@ AI 사용설명서 건강검진 🩺</h1>
 <li><strong>작동(실사용 라이브 검증 완료):</strong> 검진(점검) ·
 문진(만들기) · 처방(다듬기) · 코덱스 검진 · 동기화(두 설명서 비교) ·
 예방(저장 전 자동 차단) — <strong>클로드코드·코덱스 양쪽 실제 세션에서
-확인됨</strong> (2026-11-27에 바뀐 처방은 클로드코드 새 대화에서 미리보기·확인·적용만 확인했어요)</li>
+확인됨</strong> (2026-11-27부터 처방은 설명서를 바꾸지 않고 반복되는 줄만 알려 줘요. 이 동작은 새 대화에서 아직 확인하지 않았어요)</li>
 <li><strong>보안 강화:</strong> 민감한 위치(시스템·자격증명 폴더) 쓰기
 자동 거부 기능 추가</li>
 <li><strong>코드 완성, CLI 검증 완료(대화형 세션 추가 확인
@@ -464,19 +464,14 @@ Enter.</li>
 해볼까요?“에 <code>네</code> 하면 점검까지.</li>
 </ol>
 <h3 id="6-3-처방다듬기--white_check_mark-작동라이브-검증-완료">6-3.
-처방(다듬기) — <code>✅ 작동(2026-11-27 새 대화에서 미리보기·확인·적용 확인)</code></h3>
+처방(안내) — <code>✅ 자동시험 통과(새 대화 확인 전)</code></h3>
 <ol type="1">
-<li>불필요한 빈 줄을 정리하고 싶을 때 <code>/sodam-context:treat</code> 입력. <strong>긴 내용·겹치는 규칙·통째 붙여넣은 코드 같은 문제는 처방이 고치지 않아요</strong>(검진이 알려 주는 방법대로 직접 고치세요). 코드블록 표시나 일부 HTML·주석 표시가 처음 나온 줄부터 끝까지는 빈 줄도 손대지 않아서, 정리할 것이 없다고 나올 수 있어요.</li>
-<li><strong>백업을 먼저</strong> 뜨고, <strong>무엇을 바꿀지
-미리보기</strong>를 보여줘요.</li>
-<li><strong><code>네</code></strong> 라고 해야만 실제로 고칩니다. 자동으로 고치는 것은 <strong>불필요한 빈 줄</strong>뿐이고, 반복되는 줄은 <strong>번호만 알려 드려요</strong>(직접 판단하세요).</li>
-<li><strong>되돌리기(restore)</strong> 지원 — 마음에 안 들면 백업으로
-복구.</li>
-<li><strong>안전·금지 규칙 줄</strong>(예: “절대”, “never”, “비밀번호
-금지”)은 <strong>자동으로 보존</strong>합니다(지우지 않아요).</li>
+<li><code>/sodam-context:treat</code> 입력. 처방은 설명서를 <strong>바꾸지 않아요.</strong> <strong>반복되는 줄의 번호만</strong> 알려 줘요.</li>
+<li>필요한 반복인지 살펴보고, 고칠 줄은 <strong>편집기에서 직접</strong> 고치세요. 긴 내용·겹치는 규칙·긴 코드도 검진이 알려 주는 방법대로 직접 고쳐요.</li>
+<li><strong>되돌리기(restore)</strong> 지원 — 예전 처방의 백업으로 복구할 수 있어요(되돌리기 전에 지금 상태도 백업해요).</li>
 </ol>
 <blockquote>
-<p>⚠️ <strong>2026-11-27 이전 버전으로 처방한 적이 있다면</strong>, <code>.sodamcontext/backups/</code>의 백업과 지금 파일을 비교해 주세요. 이전 버전은 필요한 줄까지 지울 수 있었습니다. 지금은 빈 줄만 자동으로 정리합니다.</p>
+<p>⚠️ <strong>2026-11-27 이전 버전으로 처방한 적이 있다면</strong>, <code>.sodamcontext/backups/</code>의 백업과 지금 파일을 비교해 주세요. 이전 버전은 필요한 줄까지 지울 수 있었습니다. 지금의 처방은 설명서를 바꾸지 않습니다.</p>
 </blockquote>
 <h3 id="6-4-깊은-검진선택-기능--white_check_mark-작동">6-4. 깊은
 검진(선택 기능) — <code>✅ 작동</code></h3>
@@ -508,10 +503,7 @@ Enter.</li>
 비밀키는 <strong>가린 채</strong>로만 보여줍니다.</li>
 <li><strong>문진:</strong> 질문 → <strong>미리보기 → “만들까요?” 확인 →
 그때만 파일 생성.</strong> 묻지 않고 마음대로 만들지 않습니다.</li>
-<li><strong>처방:</strong> <strong>백업 먼저 → 미리보기 → 확인 →
-안전하게 쓰기</strong>(임시파일에 쓴 뒤 이름 바꾸기 방식이라, 도중에
-멈춰도 원본이 안 깨져요). 정리할 빈 줄이 있어 파일이 <strong>작아질 때만</strong>
-적용합니다.</li>
+<li><strong>처방:</strong> 설명서를 바꾸지 않아요. 속 검사기가 <strong>반복되는 줄의 번호만</strong> 알려 주고, 고치는 것은 직접 해요.</li>
 <li><strong>코덱스(<code>AGENTS.md</code>):</strong> 코덱스는 상위
 폴더·전역 설명서까지 <strong>합쳐서</strong> 읽어요. 검진이 그
 <strong>합산 용량(32KiB 한도)</strong> 까지 확인합니다. (한글은 글자당
@@ -560,9 +552,9 @@ Enter.</li>
 </tr>
 <tr>
 <td><code>/sodam-context:treat</code></td>
-<td>처방(다듬기)</td>
-<td>백업→미리보기→확인 후 빈 줄 정리·반복 줄 안내(되돌리기 지원)</td>
-<td>✅ 작동</td>
+<td>처방(안내)</td>
+<td>반복 줄 번호 안내·예전 백업 되돌리기(설명서는 안 바꿈)</td>
+<td>✅ 자동시험 통과</td>
 </tr>
 <tr>
 <td><code>/sodam-context:sync</code></td>
@@ -601,8 +593,8 @@ Enter.</li>
 
 <p><strong>0.1.0 이후 (진행 중, 2026-11-27) — 중요</strong></p>
 <ul>
-<li><strong>추가 검토에서 찾은 문제도 고쳤어요:</strong> 일부 문서에서는 코드 안의 빈 줄이 지워질 수 있었습니다. 이제 코드블록 표시나 일부 HTML·주석 표시가 처음 나온 뒤로는 손대지 않아요. 줄바꿈이 섞인 파일의 저장 전 검사도 바로잡았고, 안내 문구는 처방이 실제로 하는 일에 맞췄습니다.</li>
-<li><strong>처방이 필요한 줄까지 지우던 문제를 고쳤어요:</strong> 이전 처방은 앞에 나온 것과 글자가 같은 줄을 중복으로 보고 지워서 코드블록 표시, 명령어, 표의 머리줄, 다른 항목의 절차가 사라질 수 있었습니다. 이제 내용이 있는 줄은 그대로 두고, 불필요한 빈 줄만 정리하며 반복되는 줄은 번호로 알려 드립니다.</li>
+<li><strong>처방은 이제 설명서를 바꾸지 않아요:</strong> 검토를 거듭할 때마다 코드 안의 빈 줄이 지워지는 경우가 새로 나와, 빈 줄 자동 정리를 껐습니다. 반복되는 줄의 번호만 알려 드려요. 줄바꿈이 섞인 파일의 저장 전 검사도 바로잡았습니다.</li>
+<li><strong>처방이 필요한 줄까지 지우던 문제를 고쳤어요:</strong> 이전 처방은 앞에 나온 것과 글자가 같은 줄을 중복으로 보고 지워서 코드블록 표시, 명령어, 표의 머리줄, 다른 항목의 절차가 사라질 수 있었습니다. 이제 처방은 설명서를 바꾸지 않고 반복되는 줄을 번호로 알려 드립니다.</li>
 <li><strong>처방하는 파일을 더 조심스럽게 골라요:</strong> <code>CLAUDE.md</code>·<code>AGENTS.md</code>만 처방합니다. 링크 파일과 UTF-8이 아닌 파일은 처리하지 않아요. 이전에는 옛 한글 인코딩 파일의 글자가 깨질 수 있었습니다.</li>
 <li><strong>예전에 처방을 쓰셨다면:</strong> 프로젝트의 <code>.sodamcontext/backups/</code>에 있는 백업과 지금 파일을 비교해 주세요. 빠진 내용이 있으면 백업에서 되돌릴 수 있습니다.</li>
 <li><strong>저장 전 검사를 고쳤어요:</strong> Windows 줄바꿈 파일을 여러 줄로 고칠 때 검사가 실행되지 않을 수 있었습니다. 또 긴 설명서를 더 작게 만드는 저장은 이제 길이 때문에 막지 않습니다.</li>
@@ -874,9 +866,8 @@ NOTICE.</li>
 <code>CLAUDE.md</code> · <code>AGENTS.md</code></td>
 </tr>
 <tr>
-<td>(처방 시) 백업 폴더</td>
-<td><code>&lt;프로젝트 폴더&gt;\.sodamcontext\backups\</code> (처방 실행
-시 자동 생성)</td>
+<td>(백업할 때) 백업 폴더</td>
+<td><code>&lt;프로젝트 폴더&gt;\.sodamcontext\backups\</code> (백업을 만들 때 자동 생성)</td>
 </tr>
 <tr>
 <td>(정기 점검 알림) 마지막 점검 기록</td>
@@ -911,8 +902,8 @@ md에서 생성). md는 GitHub에서 보기 좋고, html은 브라우저에서 �
                  ├─ 없음 → /sodam-context:intake (문진) → 미리보기·확인 → 작은 설명서 생성
                  └─ 있음 → /sodam-context:checkup (검진) → 문제 리포트
                                    ├─ &quot;왜요?&quot; → 이유·근거 설명
-                                   └─ 문제 있으면 → /sodam-context:treat (처방)
-                                                      → 백업 → 미리보기 → 확인 → 안전하게 정리 (되돌리기 가능)</code></pre>
+                                   └─ 문제 있으면 → 검진이 알려 주는 방법대로 직접 고치기
+                                                      (반복 줄 확인: /sodam-context:treat · 설명서는 안 바꿈)</code></pre>
 <hr />
 <h2 id="12-아키텍처">12. 아키텍처</h2>
 <p>기술에 관심 있는 분을 위한 내부 구조입니다. (몰라도 사용에는 지장
@@ -930,8 +921,7 @@ md에서 생성). md는 GitHub에서 보기 좋고, html은 브라우저에서 �
 탐지 + <code>maskSecretsInLines</code>로 깊은 검진용 줄 단위 마스킹) ·
 <code>checkup-rules</code>(크기·린트중복·의심 탐지) ·
 <code>intake-verify</code>(생성물 안전 게이트) ·
-<code>treat</code>+<code>treat-verify</code>(정리·안전키워드
-보존·회귀검증) · <code>backup</code>(원자적 백업·복구) ·
+<code>treat</code>(반복 줄 안내) · <code>treat-verify</code>(내용 보존 검증, 지금은 사용 안 함) · <code>backup</code>(원자적 백업·복구) ·
 <code>codex-merge</code>(코덱스 병합체인·32KiB) ·
 <code>path-safety</code>(민감 경로 쓰기 차단) ·
 <code>checkup-history</code>(참고 점수용 이력 append, 2026-08-20 추가) ·
@@ -967,16 +957,8 @@ md에서 생성). md는 GitHub에서 보기 좋고, html은 브라우저에서 �
 고치지도</strong> 않습니다.</li>
 <li><strong>네트워크 0:</strong> 검진·문진·처방은 <strong>내 컴퓨터
 안에서만</strong> 돌아갑니다. 인터넷은 설치할 때만 필요.</li>
-<li><strong>원자적 쓰기 + 백업 우선:</strong> 처방은 임시파일에 쓴 뒤
-이름을 바꿔 반영하고, <strong>백업이 실패하면 즉시
-중단</strong>합니다.</li>
-<li><strong>적용(apply) 자체가 백업을 강제합니다(2026-07-27
-강화):</strong> 대화 안내 문구에만 기대지 않고, 처방을 적용하는 코드
-자체가 내부적으로 반드시 백업을 먼저 만든 뒤에만 원본을 바꿉니다 — 어떤
-경로로 호출되어도 백업 없이 덮어써지지 않습니다.</li>
-<li><strong>안전키워드 보존:</strong>
-“절대/금지/never/must/항상/secret/force push” 같은 중요 규칙이 든 줄은
-<strong>자동 보존</strong>(정리에서 제외).</li>
+<li><strong>원자적 쓰기:</strong> 백업과 되돌리기는 임시파일에 쓴 뒤 이름을 바꿔 반영합니다.</li>
+<li><strong>처방은 설명서에 쓰지 않습니다(2026-11-27):</strong> 처방 경로에는 파일 쓰기 코드가 없고, 적용(apply) 요청은 항상 거부합니다.</li>
 <li><strong>민감한 위치엔 아예 쓰지 않음:</strong> 처방·되돌리기 대상이
 홈 폴더 자체·자격증명 폴더(<code>.ssh</code>·<code>.aws</code>
 등)·시스템 폴더로 잘못 지정되면, 실행 전에 <strong>자동으로
@@ -1140,11 +1122,9 @@ md에서 생성). md는 GitHub에서 보기 좋고, html은 브라우저에서 �
 만든 백업(<code>.sodamcontext/backups/</code>)만으로 항상 가능</td>
 </tr>
 <tr>
-<td>처방(다듬기)이 도중에 멈춤</td>
-<td>백업 저장 실패(디스크 공간 부족 등) — 원본을 건드리기 전에 안전하게
-중단됨(fail-closed)</td>
-<td>디스크 여유 공간을 확인하고 다시 시도 — 멈춘 시점엔 원본 파일이 전혀
-바뀌지 않은 상태라 별도 복구가 필요 없음</td>
+<td>처방이 설명서를 바꾸지 않아요</td>
+<td>정상 동작이에요. 처방은 반복되는 줄 번호만 알려 줘요</td>
+<td>고칠 줄은 편집기에서 직접 고치세요</td>
 </tr>
 </tbody>
 </table>

@@ -189,7 +189,7 @@ your project well.</p>
 <li><strong>Works (live-verified in real sessions):</strong> Checkup ·
 Intake · Treatment · Codex checkup · Sync (compare the two files) ·
 Prevention (auto-block before saving) — <strong>confirmed on both Claude
-Code and Codex</strong> (the treatment changed on 2026-11-27 was checked only for preview, confirm and apply in a new Claude Code chat)</li>
+Code and Codex</strong> (since 2026-11-27 treatment does not change your manual and only reports repeated lines; this has not been checked in a new chat yet)</li>
 <li><strong>Security hardening:</strong> writes to sensitive locations
 (system/credential folders) are now automatically rejected</li>
 <li><strong>Code complete, CLI-verified (live session confirmation
@@ -479,19 +479,14 @@ the files created.</li>
 <code>yes</code> to “shall I run a checkup too?” to also check it.</li>
 </ol>
 <h3 id="6-3-treatment-tidy--white_check_mark-works-live-verified">6-3.
-Treatment (tidy) — <code>✅ Works (preview, confirm and apply checked in a new chat, 2026-11-27)</code></h3>
+Treatment (report only) — <code>✅ Automated tests pass (not yet checked in a new chat)</code></h3>
 <ol type="1">
-<li>Type <code>/sodam-context:treat</code> when you want to tidy unnecessary blank lines. <strong>Treatment does not fix long content, overlapping rules or pasted code</strong> (fix those yourself, as the checkup explains). From the first code-block marker or certain HTML/comment markers to the end of the file, even blank lines are left alone, so it may report nothing to tidy.</li>
-<li>It <strong>backs up first</strong> and shows a <strong>preview of
-what it will change</strong>.</li>
-<li>It edits <strong>only after you say <code>yes</code></strong>. It automatically removes only <strong>unnecessary blank lines</strong>; repeated lines are <strong>only reported by line number</strong> for you to judge.</li>
-<li><strong>Restore is supported</strong> — roll back to the backup if
-you don’t like it.</li>
-<li><strong>Safety/forbidden rule lines</strong> (e.g. “never”, “no
-passwords”) are <strong>auto-preserved</strong> (never removed).</li>
+<li>Type <code>/sodam-context:treat</code>. Treatment <strong>does not change</strong> your manual. It <strong>only reports the line numbers of repeated lines</strong>.</li>
+<li>Check whether each repeat is needed and edit <strong>in your own editor</strong>. Fix long content, overlapping rules and long code yourself too, as the checkup explains.</li>
+<li><strong>Restore is supported</strong> — you can recover from a backup made by an earlier treatment (the current state is backed up before restoring).</li>
 </ol>
 <blockquote>
-<p>⚠️ <strong>If you used treatment in a version before 2026-11-27</strong>, compare your file with the backup in <code>.sodamcontext/backups/</code>. Those versions could delete lines you need. It now tidies blank lines only.</p>
+<p>⚠️ <strong>If you used treatment in a version before 2026-11-27</strong>, compare your file with the backup in <code>.sodamcontext/backups/</code>. Those versions could delete lines you need. Treatment no longer changes your manual.</p>
 </blockquote>
 <h3 id="6-4-deep-checkup-optional--white_check_mark-works">6-4. Deep
 Checkup (optional) — <code>✅ Works</code></h3>
@@ -528,10 +523,7 @@ shown <strong>masked</strong>.</li>
 <li><strong>Intake:</strong> questions → <strong>preview → “create it?”
 confirmation → only then writes.</strong> It never creates files without
 asking.</li>
-<li><strong>Treatment:</strong> <strong>backup first → preview → confirm
-→ safe write</strong> (writes to a temp file then renames, so your
-original isn’t corrupted if it stops midway). It is applied <strong>only
-when</strong> there are blank lines to tidy, so the file gets smaller.</li>
+<li><strong>Treatment:</strong> it does not change your manual. The internal checker <strong>only reports the line numbers of repeated lines</strong>; you do the editing.</li>
 <li><strong>Codex (<code>AGENTS.md</code>):</strong> Codex reads the
 <strong>merged chain</strong> of parent-folder and global manuals. The
 checkup verifies that <strong>combined size (32 KiB limit)</strong> too.
@@ -586,9 +578,9 @@ freshness reminder &amp; reference score)</td>
 </tr>
 <tr>
 <td><code>/sodam-context:treat</code></td>
-<td>Treat</td>
-<td>Backup → preview → after confirmation, tidies blank lines and reports repeated lines (restore supported)</td>
-<td>✅ Works</td>
+<td>Treat (report)</td>
+<td>Reports repeated line numbers and restores earlier backups (does not change your manual)</td>
+<td>✅ Tests pass</td>
 </tr>
 <tr>
 <td><code>/sodam-context:sync</code></td>
@@ -629,8 +621,8 @@ check”, etc.) — that’s always been true and still works.</p>
 
 <p><strong>After 0.1.0 (in progress, 2026-11-27) — important</strong></p>
 <ul>
-<li><strong>Also fixed problems found in a further review:</strong> in some documents, blank lines inside code could be removed. Nothing is touched after the first code-block marker or certain HTML/comment markers. The pre-save check for files with mixed line endings was corrected, and the wording now matches what treatment really does.</li>
-<li><strong>Fixed treatment deleting lines you need:</strong> the old treatment removed lines whose text had appeared earlier, so code fences, commands, table header rows or steps under another heading could disappear. Lines with content are now kept: only unnecessary blank lines are tidied, and repeated lines are reported by number.</li>
+<li><strong>Treatment no longer changes your manual:</strong> each further review found a new case where blank lines inside code were removed, so automatic blank-line tidying is now off. It only reports repeated line numbers. The pre-save check for files with mixed line endings was corrected too.</li>
+<li><strong>Fixed treatment deleting lines you need:</strong> the old treatment removed lines whose text had appeared earlier, so code fences, commands, table header rows or steps under another heading could disappear. Treatment now leaves your manual unchanged and reports repeated lines by number.</li>
 <li><strong>More careful about which files are treated:</strong> only <code>CLAUDE.md</code> and <code>AGENTS.md</code>. Linked files and files that are not UTF-8 are left alone; before, text in a file with a legacy Korean encoding could be garbled.</li>
 <li><strong>If you used treatment before:</strong> compare your file with the backup in your project's <code>.sodamcontext/backups/</code>. If something is missing, restore it from the backup.</li>
 <li><strong>Fixed the check that runs before saving:</strong> it could fail to run on multi-line edits to files with Windows line endings. Saves that make a long manual smaller are also no longer blocked for length.</li>
@@ -928,9 +920,8 @@ Locations</h2>
 working project folder</strong></td>
 </tr>
 <tr>
-<td>(Treatment) backup folder</td>
-<td><code>&lt;project folder&gt;\.sodamcontext\backups\</code> (created
-automatically when treatment runs)</td>
+<td>Backup folder</td>
+<td><code>&lt;project folder&gt;\.sodamcontext\backups\</code> (created automatically when a backup is made)</td>
 </tr>
 <tr>
 <td>(Freshness reminder) last-checkup record</td>
@@ -967,8 +958,8 @@ opens directly in a browser.</p>
                      ├─ No  → /sodam-context:intake → preview &amp; confirm → create a small manual
                      └─ Yes → /sodam-context:checkup → problem report
                                      ├─ &quot;why?&quot; → reason &amp; evidence
-                                     └─ has problems → /sodam-context:treat
-                                                        → backup → preview → confirm → tidy safely (restore possible)</code></pre>
+                                     └─ has problems → fix them yourself as the checkup explains
+                                                        (repeated lines: /sodam-context:treat · changes nothing)</code></pre>
 <hr />
 <h2 id="12-architecture">12. Architecture</h2>
 <p>Internal structure for the technically curious. (You don’t need this
@@ -986,8 +977,7 @@ result or log.</li>
 (secret detection + <code>maskSecretsInLines</code> for deep-checkup
 line masking) · <code>checkup-rules</code> (size, lint duplication,
 suspect detection) · <code>intake-verify</code> (output safety gate) ·
-<code>treat</code>+<code>treat-verify</code> (tidy, safe-keyword
-preservation, regression check) · <code>backup</code> (atomic
+<code>treat</code> (repeated-line report) · <code>treat-verify</code> (content-preservation check, unused for now) · <code>backup</code> (atomic
 backup/restore) · <code>codex-merge</code> (Codex merge chain, 32 KiB) ·
 <code>path-safety</code> (blocks writes to sensitive paths) ·
 <code>checkup-history</code> (append-only history for the reference
@@ -1028,17 +1018,8 @@ one <strong>exists</strong> and shows it <strong>masked</strong>
 <li><strong>No network:</strong> checkup, intake, and treatment run
 <strong>on your computer only</strong>. Internet is needed just for
 install.</li>
-<li><strong>Atomic write + backup first:</strong> treatment writes to a
-temp file then renames, and <strong>aborts immediately if the backup
-fails</strong>.</li>
-<li><strong>Applying (apply) enforces its own backup (hardened
-2026-07-27):</strong> rather than relying on conversational instructions
-alone, the code that applies a treatment always creates a backup
-internally before changing the original — no matter how it’s called, it
-can never overwrite without one.</li>
-<li><strong>Safe-keyword preservation:</strong> lines with key rules
-(“never / forbidden / must / always / secret / force push”) are
-<strong>auto-preserved</strong> (excluded from tidying).</li>
+<li><strong>Atomic writes:</strong> backup and restore write to a temp file and then rename it.</li>
+<li><strong>Treatment never writes to your manual (2026-11-27):</strong> its code path has no file writes, and every apply request is refused.</li>
 <li><strong>Never writes to sensitive locations:</strong> if a
 treatment/restore target resolves to the home directory root, a
 credential folder (<code>.ssh</code>, <code>.aws</code>, etc.), or a
@@ -1210,11 +1191,9 @@ works from this tool’s own backups (<code>.sodamcontext/backups/</code>)
 only</td>
 </tr>
 <tr>
-<td>Treatment (dedup/tidy) stops midway</td>
-<td>Backup write failed (e.g. low disk space) — stops safely before
-touching the original (fail-closed)</td>
-<td>Free up disk space and retry — since it stopped, the original file
-was never touched, so no separate recovery is needed</td>
+<td>Treatment changes nothing</td>
+<td>This is expected: it only reports repeated line numbers</td>
+<td>Edit the lines yourself in your editor</td>
 </tr>
 </tbody>
 </table>

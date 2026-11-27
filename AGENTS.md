@@ -22,7 +22,7 @@
 | AI 사용설명서 만들기 (문진) | `sodam-context:intake` |
 | AI 사용설명서 건강검진 | `sodam-context:checkup` |
 | 규칙만으로 못 잡는 문제(모순·낡음 등)를 AI가 직접 판단(선택, 매번 동의 필요) | `sodam-context:checkup-deep` |
-| 발견된 문제 안전하게 고치기 (처방) | `sodam-context:treat` |
+| 반복되는 줄 안내·예전 백업 되돌리기 (처방, 설명서는 안 바꿈) | `sodam-context:treat` |
 | 두 설명서 동기화 점검 | `sodam-context:sync` |
 | (저장 시도 시 자동) 200줄/32KiB 초과·확정 비밀키 사전 차단 | hook, 명령 아님 — 아래 "예방 hook" 참조 |
 
@@ -32,7 +32,7 @@
 
 1. **사용자 동의 없이 파일을 고치지 마.** 항상 백업 먼저, 미리보기 먼저, 동의 받은 후에만 실행.
 2. **비밀키를 자동으로 삭제하지 마.** 오탐 위험이 있으니 발견 → 경고 → 사용자가 결정.
-3. **설명서를 키우지 마.** 이 도구의 목적은 "작게". 처방 후 더 커지면 실패.
+3. **설명서를 키우지 마.** 이 도구의 목적은 "작게". 처방은 설명서를 바꾸지 않는다(자동 삭제를 다시 넣지 마 — 내용 손상이 반복해서 나왔다).
 4. **안전·금지 규칙을 지우지 마.**  
    `금지` · `never` · `must` · `항상` · `secret` · `절대` · `반드시` · `하지 마` · `금함` · `forbidden` 이 포함된 줄은 건드리지 마.
 5. **플러그인 폴더 밖(`../`) 파일을 참조하지 마.** 캐시 복사 시 경로가 깨짐.
@@ -65,7 +65,7 @@ SoDamContext/
 │   ├── checkup.md                ← 건강검진
 │   ├── checkup-deep.md           ← 깊은 검진(Phase3, AI 직접 판단·선택 기능)
 │   ├── intake.md                 ← 문진(처음 만들기)
-│   ├── treat.md                  ← 처방(다듬기)
+│   ├── treat.md                  ← 처방(반복 줄 안내·백업 되돌리기)
 │   └── sync.md                   ← 두 설명서 동기화 점검
 ├── hooks/                        ← Phase2 예방(저장 전 자동 차단) — Write|Edit만 감지, Bash 아님
 │   └── hooks.json                ← PreToolUse 등록 → `lib/prevent-write.mjs` 호출
@@ -77,8 +77,8 @@ SoDamContext/
 │   ├── path-safety.mjs           ← 민감 경로(.ssh·.aws 등) 쓰기/복원 차단, 심볼릭링크 해석
 │   ├── sync-check.mjs            ← 두 설명서 안전규칙 불일치 리포트(읽기전용)
 │   ├── intake-verify.mjs         ← 생성 텍스트 안전 검증(쓰기 전 게이트)
-│   ├── treat.mjs                 ← 처방(빈 줄 압축만 · 반복 줄은 번호 안내)
-│   ├── treat-verify.mjs          ← 처방 회귀검증(내용 줄 100% 동일 + 안전키워드 보존)
+│   ├── treat.mjs                 ← 처방(파일을 안 바꿈 · 반복 줄 번호 안내만)
+│   ├── treat-verify.mjs          ← 내용 보존 검증(지금은 CLI에서 안 씀 · 쓰기를 다시 켜면 필수)
 │   ├── backup.mjs                ← 원자적 백업·복구(.gitignore 자동·Harness 위임/폴백)
 │   ├── checkup-freshness.mjs     ← 정기 점검 알림(30일 경과 시 안내, Phase3)
 │   ├── checkup-history.mjs       ← 검진 이력 축적(.jsonl, 점수·개수만·원문 없음, Phase3)

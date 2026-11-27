@@ -6,7 +6,7 @@
 > New to computers or AI? That's fine. This document is written as **one step at a time**.
 
 > ⚠️ **Honest current status (as of 2026-07-18)**
-> - **Works (live-verified in real sessions):** Checkup · Intake · Treatment · Codex checkup · Sync (compare the two files) · Prevention (auto-block before saving) — **confirmed on both Claude Code and Codex** (the treatment changed on 2026-11-27 was checked only for preview, confirm and apply in a new Claude Code chat)
+> - **Works (live-verified in real sessions):** Checkup · Intake · Treatment · Codex checkup · Sync (compare the two files) · Prevention (auto-block before saving) — **confirmed on both Claude Code and Codex** (since 2026-11-27 treatment does not change your manual and only reports repeated lines; this has not been checked in a new chat yet)
 > - **Security hardening:** writes to sensitive locations (system/credential folders) are now automatically rejected
 > - **Code complete, CLI-verified (live session confirmation pending):** Freshness reminder (auto-notes how many days since the last checkup) · Reference health score — both are now automatically included in the checkup result, and their accuracy has been confirmed by unit tests and direct command-line runs. We just haven't yet confirmed these appear naturally in a real conversational checkup session.
 > - **⚠️ How you call this changed in Claude Code (2026-07-18):** natural language ("check my manual") used to occasionally find it; now it works **only** when you type the **exact slash command**, e.g. `/sodam-context:checkup` (a structural change made to remove ambiguity). **Codex is unaffected** — natural language still works exactly as before.
@@ -167,15 +167,13 @@ This tool is **not a program you launch directly** — it works when you **call 
 4. The AI **shows the content first** and asks "create it like this?" → only when you say **`yes`** are the files created.
 5. The result is **under 200 lines, 0 secrets**. Say `yes` to "shall I run a checkup too?" to also check it.
 
-### 6-3. Treatment (tidy) — `✅ Works (preview, confirm and apply checked in a new chat, 2026-11-27)`
+### 6-3. Treatment (report only) — `✅ Automated tests pass (not yet checked in a new chat)`
 
-1. Type `/sodam-context:treat` when you want to tidy unnecessary blank lines. **Treatment does not fix long content, overlapping rules or pasted code** (fix those yourself, as the checkup explains). From the first code-block marker or certain HTML/comment markers to the end of the file, even blank lines are left alone, so it may report nothing to tidy.
-2. It **backs up first** and shows a **preview of what it will change**.
-3. It edits **only after you say `yes`**. It automatically removes only **unnecessary blank lines**; repeated lines are **only reported by line number** for you to judge.
-4. **Restore is supported** — roll back to the backup if you don't like it.
-5. **Safety/forbidden rule lines** (e.g. "never", "no passwords") are **auto-preserved** (never removed).
+1. Type `/sodam-context:treat`. Treatment **does not change** your manual. It **only reports the line numbers of repeated lines**.
+2. Check whether each repeat is needed and edit **in your own editor**. Fix long content, overlapping rules and long code yourself too, as the checkup explains.
+3. **Restore is supported** — you can recover from a backup made by an earlier treatment (the current state is backed up before restoring).
 
-> ⚠️ **If you used treatment in a version before 2026-11-27**, compare your file with the backup in `.sodamcontext/backups/`. Those versions could delete lines you need. It now tidies blank lines only.
+> ⚠️ **If you used treatment in a version before 2026-11-27**, compare your file with the backup in `.sodamcontext/backups/`. Those versions could delete lines you need. Treatment no longer changes your manual.
 
 ### 6-4. Deep Checkup (optional) — `✅ Works`
 
@@ -201,7 +199,7 @@ evaluate.
 
 - **Checkup:** the tool **does not open your original file directly.** It runs an internal checker (`checkup-cli.mjs`) and reads **only the summary JSON**. So **secrets do not leak.** The report shows **"N problems" instead of a score**, and any secret is shown **masked**.
 - **Intake:** questions → **preview → "create it?" confirmation → only then writes.** It never creates files without asking.
-- **Treatment:** **backup first → preview → confirm → safe write** (writes to a temp file then renames, so your original isn't corrupted if it stops midway). It is applied **only when** there are blank lines to tidy, so the file gets smaller.
+- **Treatment:** it does not change your manual. The internal checker **only reports the line numbers of repeated lines**; you do the editing.
 - **Codex (`AGENTS.md`):** Codex reads the **merged chain** of parent-folder and global manuals. The checkup verifies that **combined size (32 KiB limit)** too. (Korean is 3 bytes per character, so byte size exceeds character count.)
 - **Freshness reminder:** every checkup records, per absolute file path, only "when was this last checked" as a timestamp (no content stored). The next checkup compares against that timestamp and only speaks up if it's been over 30 days. **There is no background alert** — comparison only happens the moment you run a checkup.
 - **Reference score:** it doesn't re-read the file to compute this — it uses the **problem counts** the checkup already found (confirmed problems −15 pts each, suspects −5 pts each, out of 100) and calculates on the spot. It's a fully transparent subtraction formula, so if you ask "why this score?", it can show its work.
@@ -215,7 +213,7 @@ evaluate.
 |---|---|---|---|
 | `/sodam-context:checkup` | Checkup | Checks bloat, duplication, staleness/unrefined ("suspect"), wholesale paste-ins (confirmed), secrets, size → plain report (includes freshness reminder & reference score) | ✅ Works |
 | `/sodam-context:intake` | Intake | Creates a small manual via questions when none exists | ✅ Works |
-| `/sodam-context:treat` | Treat | Backup → preview → after confirmation, tidies blank lines and reports repeated lines (restore supported) | ✅ Works |
+| `/sodam-context:treat` | Treat (report) | Reports repeated line numbers and restores earlier backups (does not change your manual) | ✅ Tests pass |
 | `/sodam-context:sync` | Sync | Finds safety rules present in only one of the two manuals and reports the line numbers (does not merge). Slash command only, no natural-language trigger | ✅ Works |
 | (Prevention) | Prevent | Blocks secrets / excess length before saving | ✅ Works (confirmed live in a real session on 2026-07-17, including the confirmation prompt actually firing) |
 | `/sodam-context:checkup-deep` | Deep checkup (optional) | AI directly judges 5 items rules can't catch (conflicts, blind references, missing examples, bloat, RE-scope gaps) — asks for consent every time, uses more tokens | ✅ Works (verified live 2026-08-03) |
@@ -231,8 +229,8 @@ evaluate.
 
 **After 0.1.0 (in progress, 2026-11-27) — important**
 
-- **Also fixed problems found in a further review:** in some documents, blank lines inside code could be removed. Nothing is touched after the first code-block marker or certain HTML/comment markers. The pre-save check for files with mixed line endings was corrected, and the wording now matches what treatment really does.
-- **Fixed treatment deleting lines you need:** the old treatment removed lines whose text had appeared earlier, so code fences, commands, table header rows or steps under another heading could disappear. Lines with content are now kept: only unnecessary blank lines are tidied, and repeated lines are reported by number.
+- **Treatment no longer changes your manual:** each further review found a new case where blank lines inside code were removed, so automatic blank-line tidying is now off. It only reports repeated line numbers. The pre-save check for files with mixed line endings was corrected too.
+- **Fixed treatment deleting lines you need:** the old treatment removed lines whose text had appeared earlier, so code fences, commands, table header rows or steps under another heading could disappear. Treatment now leaves your manual unchanged and reports repeated lines by number.
 - **More careful about which files are treated:** only `CLAUDE.md` and `AGENTS.md`. Linked files and files that are not UTF-8 are left alone; before, text in a file with a legacy Korean encoding could be garbled.
 - **If you used treatment before:** compare your file with the backup in your project's `.sodamcontext/backups/`. If something is missing, restore it from the backup.
 - **Fixed the check that runs before saving:** it could fail to run on multi-line edits to files with Windows line endings. Saves that make a long manual smaller are also no longer blocked for length.
@@ -345,7 +343,7 @@ evaluate.
 | What | Location (Windows example) |
 |---|---|
 | Check/create target | `CLAUDE.md` · `AGENTS.md` in **your working project folder** |
-| (Treatment) backup folder | `<project folder>\.sodamcontext\backups\` (created automatically when treatment runs) |
+| Backup folder | `<project folder>\.sodamcontext\backups\` (created automatically when a backup is made) |
 | (Freshness reminder) last-checkup record | `<project folder>\.sodamcontext\last-checkup.json` (created/updated automatically on each checkup; stores only the path + timestamp) |
 | (For the reference score) checkup history | `<project folder>\.sodamcontext\checkup-history.jsonl` (one line appended per checkup; stores only score + problem counts, added 2026-08-20) |
 | This manual | The plugin folder's `README.md`·`README.html` (Korean), `README.en.md`·`README.en.html` (English) |
@@ -362,8 +360,8 @@ Install → Restart → [Do you have a manual?]
                      ├─ No  → /sodam-context:intake → preview & confirm → create a small manual
                      └─ Yes → /sodam-context:checkup → problem report
                                      ├─ "why?" → reason & evidence
-                                     └─ has problems → /sodam-context:treat
-                                                        → backup → preview → confirm → tidy safely (restore possible)
+                                     └─ has problems → fix them yourself as the checkup explains
+                                                        (repeated lines: /sodam-context:treat · changes nothing)
 ```
 
 ---
@@ -374,7 +372,7 @@ Internal structure for the technically curious. (You don't need this to use the 
 
 - **Data-driven:** checkup/treatment rules live in `rules/*.json`, not in code. To add a new check, add **one object to a JSON array** (no code change).
 - **CLI–JSON boundary (the core of safety):** the AI/skill **does not read the original file directly** — it reads **only the summary JSON** emitted by `lib/checkup-cli.mjs`. Secret "values" never appear in any result or log.
-- **Engine (lib) parts:** `scan-secrets` (secret detection + `maskSecretsInLines` for deep-checkup line masking) · `checkup-rules` (size, lint duplication, suspect detection) · `intake-verify` (output safety gate) · `treat`+`treat-verify` (tidy, safe-keyword preservation, regression check) · `backup` (atomic backup/restore) · `codex-merge` (Codex merge chain, 32 KiB) · `path-safety` (blocks writes to sensitive paths) · `checkup-history` (append-only history for the reference score, added 2026-08-20) · `checkup-cli` (orchestrator: checkup/backup/preview/apply/restore/deep-scan).
+- **Engine (lib) parts:** `scan-secrets` (secret detection + `maskSecretsInLines` for deep-checkup line masking) · `checkup-rules` (size, lint duplication, suspect detection) · `intake-verify` (output safety gate) · `treat` (repeated-line report) · `treat-verify` (content-preservation check, unused for now) · `backup` (atomic backup/restore) · `codex-merge` (Codex merge chain, 32 KiB) · `path-safety` (blocks writes to sensitive paths) · `checkup-history` (append-only history for the reference score, added 2026-08-20) · `checkup-cli` (orchestrator: checkup/backup/preview/restore/deep-scan).
 - **Zero dependencies:** no external npm packages (minimizes supply-chain risk). **Node 18+ ESM**, **100% local** (no network).
 - **Entry points (commands) ×5:** `sodam-context:intake` · `sodam-context:checkup` · `sodam-context:treat` · `sodam-context:sync` · `sodam-context:checkup-deep` (added 2026-08-03) — Claude Code uses slash commands, Codex uses natural language (reads the same content from `commands/*.md`).
 - **No natural-language auto-discovery (2026-07-18, deliberate design):** the Claude Code side intentionally has no "skills" (the mechanism that auto-registers a feature for natural-language discovery) — having one caused `/sodam-context:checkup` (the correct form) and `/sodam-context-checkup` (an auto-exposed hyphenated duplicate) to appear **at the same time**, which was confusing. So in Claude Code, all 4 commands above must be called via the **exact slash form**. Codex never had the concept of "skills" to begin with (it works from natural language plus `AGENTS.md` guidance alone), so it's unaffected by this change.
@@ -386,9 +384,8 @@ Internal structure for the technically curious. (You don't need this to use the 
 - **No secret reading (T1):** the tool never **reads or prints** a secret's "value". It only confirms one **exists** and shows it **masked** (`sk-ant-…REDACTED`). It **never auto-deletes** (false-positive risk).
 - **No automatic changes (Fail-Closed):** it never **creates or edits** files until you say **"yes"**.
 - **No network:** checkup, intake, and treatment run **on your computer only**. Internet is needed just for install.
-- **Atomic write + backup first:** treatment writes to a temp file then renames, and **aborts immediately if the backup fails**.
-- **Applying (apply) enforces its own backup (hardened 2026-07-27):** rather than relying on conversational instructions alone, the code that applies a treatment always creates a backup internally before changing the original — no matter how it's called, it can never overwrite without one.
-- **Safe-keyword preservation:** lines with key rules ("never / forbidden / must / always / secret / force push") are **auto-preserved** (excluded from tidying).
+- **Atomic writes:** backup and restore write to a temp file and then rename it.
+- **Treatment never writes to your manual (2026-11-27):** its code path has no file writes, and every apply request is refused.
 - **Never writes to sensitive locations:** if a treatment/restore target resolves to the home directory root, a credential folder (`.ssh`, `.aws`, etc.), or a system folder, the write is **rejected automatically** with a reason before anything is touched.
 - **Prevents before saving (Prevention, confirmed live on 2026-07-17):** if a confirmed secret or an oversized manual (300+ lines / 32KB+) is about to be written to `CLAUDE.md`/`AGENTS.md`, the write is blocked before it happens; a borderline size (200–299 lines) triggers a **"still save this?"** confirmation. Beyond checking the decision logic and hook protocol at the code level, we've now confirmed in a real usage session that this confirmation prompt genuinely appears when saving a 252-line file (a real user confirmation, not auto-approved). Nothing outside these two manual files is ever touched.
 - **Checkup looks at only the one file you point it at:** Codex (`AGENTS.md`) checks the merged chain up through parent and global manuals, but Claude Code (`CLAUDE.md`) currently checks **only the single file you specify**. If you've split rules across a nested `CLAUDE.md` or `.claude/rules/`, those aren't scanned automatically — check each one separately.
@@ -429,7 +426,7 @@ Internal structure for the technically curious. (You don't need this to use the 
 | Restore says "not a backup file location" and refuses | The file you pointed to isn't a real backup this tool made (this is a safety feature working correctly, not a bug) | Use the backup path shown to you during `/sodam-context:treat` — don't point restore at a file you made yourself |
 | Backup says "can't back up this location" and refuses | The target you gave is a sensitive location — a credential folder (`.ssh`/`.aws`) or a system folder (this is a safety feature working correctly, not a bug) | Only point backup at ordinary project files — credential/system folders are out of scope for this tool |
 | Installed several SoDam sibling plugins and it's confusing | More commands to keep track of (execution itself never mixes up) | Use the **`/sodam-context:...`** command exactly — this tool only reads and edits the `CLAUDE.md`/`AGENTS.md` you point it at; it never touches global settings or another plugin's files. Restore also always works from this tool's own backups (`.sodamcontext/backups/`) only |
-| Treatment (dedup/tidy) stops midway | Backup write failed (e.g. low disk space) — stops safely before touching the original (fail-closed) | Free up disk space and retry — since it stopped, the original file was never touched, so no separate recovery is needed |
+| Treatment changes nothing | This is expected: it only reports repeated line numbers | Edit the lines yourself in your editor |
 
 ---
 
