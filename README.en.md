@@ -6,7 +6,7 @@
 > New to computers or AI? That's fine. This document is written as **one step at a time**.
 
 > ⚠️ **Honest current status (as of 2026-07-18)**
-> - **Works (live-verified in real sessions):** Checkup · Intake · Treatment · Codex checkup · Sync (compare the two files) · Prevention (auto-block before saving) — **confirmed on both Claude Code and Codex**
+> - **Works (live-verified in real sessions):** Checkup · Intake · Treatment · Codex checkup · Sync (compare the two files) · Prevention (auto-block before saving) — **confirmed on both Claude Code and Codex** (the treatment changed on 2026-11-27 was checked only for preview, confirm and apply in a new Claude Code chat)
 > - **Security hardening:** writes to sensitive locations (system/credential folders) are now automatically rejected
 > - **Code complete, CLI-verified (live session confirmation pending):** Freshness reminder (auto-notes how many days since the last checkup) · Reference health score — both are now automatically included in the checkup result, and their accuracy has been confirmed by unit tests and direct command-line runs. We just haven't yet confirmed these appear naturally in a real conversational checkup session.
 > - **⚠️ How you call this changed in Claude Code (2026-07-18):** natural language ("check my manual") used to occasionally find it; now it works **only** when you type the **exact slash command**, e.g. `/sodam-context:checkup` (a structural change made to remove ambiguity). **Codex is unaffected** — natural language still works exactly as before.
@@ -167,7 +167,7 @@ This tool is **not a program you launch directly** — it works when you **call 
 4. The AI **shows the content first** and asks "create it like this?" → only when you say **`yes`** are the files created.
 5. The result is **under 200 lines, 0 secrets**. Say `yes` to "shall I run a checkup too?" to also check it.
 
-### 6-3. Treatment (tidy) — `✅ Works (live-verified)`
+### 6-3. Treatment (tidy) — `✅ Works (preview, confirm and apply checked in a new chat, 2026-11-27)`
 
 1. Type `/sodam-context:treat` when you want to tidy unnecessary blank lines. **Treatment does not fix long content, overlapping rules or pasted code** (fix those yourself, as the checkup explains). From the first code-block marker or certain HTML/comment markers to the end of the file, even blank lines are left alone, so it may report nothing to tidy.
 2. It **backs up first** and shows a **preview of what it will change**.
@@ -231,6 +231,7 @@ evaluate.
 
 **After 0.1.0 (in progress, 2026-11-27) — important**
 
+- **Also fixed problems found in a further review:** in some documents, blank lines inside code could be removed. Nothing is touched after the first code-block marker or certain HTML/comment markers. The pre-save check for files with mixed line endings was corrected, and the wording now matches what treatment really does.
 - **Fixed treatment deleting lines you need:** the old treatment removed lines whose text had appeared earlier, so code fences, commands, table header rows or steps under another heading could disappear. Lines with content are now kept: only unnecessary blank lines are tidied, and repeated lines are reported by number.
 - **More careful about which files are treated:** only `CLAUDE.md` and `AGENTS.md`. Linked files and files that are not UTF-8 are left alone; before, text in a file with a legacy Korean encoding could be garbled.
 - **If you used treatment before:** compare your file with the backup in your project's `.sodamcontext/backups/`. If something is missing, restore it from the backup.
