@@ -20,6 +20,9 @@ description: CLAUDE.md와 AGENTS.md 사이에 안전 규칙이 한쪽에만 있�
 > **코덱스**엔 이 변수가 없으니, 클론한 `SoDam-Context-Eng` **저장소 루트에서** 실행하고 경로를`lib/…`로 바꿔 쓰세요.
 > 파일은 항상 **절대경로**로 넘깁니다.
 
+> **경로 넣는 법(필수, Bash·PowerShell)**: `'<…>'` 자리는 **작은따옴표를 그대로 두고** 그 안에 경로를 넣습니다. 큰따옴표로 바꾸지 않습니다(큰따옴표 안의 `$(…)`는 셸이 명령으로 실행합니다).
+> 경로에 `'` · `"` · `$` · 백틱 · 굽은 작은따옴표(‘ ’ ‚ ‛) · 줄바꿈 중 하나라도 있으면 **명령을 실행하지 않고** 알립니다: "경로에 명령으로 읽힐 수 있는 글자가 있어서 실행하지 않았어요. 폴더·파일 이름에서 그 글자를 빼고 다시 알려 주세요." 글자를 바꾸거나 앞에 기호를 붙여서 대신 실행하지 않습니다.
+
 ## 점검 순서
 
 1. **두 파일 다 있는지 확인**: `CLAUDE.md`·`AGENTS.md` 둘 다 있어야 점검이 됩니다.
@@ -27,7 +30,7 @@ description: CLAUDE.md와 AGENTS.md 사이에 안전 규칙이 한쪽에만 있�
 
 2. **점검 실행** (첫 인자=CLAUDE.md 절대경로, `--target`=AGENTS.md 절대경로):
    ```
-   node "${CLAUDE_PLUGIN_ROOT}/lib/checkup-cli.mjs" "<CLAUDE.md 절대경로>" --action sync-check --target "<AGENTS.md 절대경로>"
+   node "${CLAUDE_PLUGIN_ROOT}/lib/checkup-cli.mjs" '<CLAUDE.md 절대경로>' --action sync-check --target '<AGENTS.md 절대경로>'
    ```
 
 3. **결과를 쉬운 한국어로 안내**:

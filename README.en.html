@@ -1179,6 +1179,11 @@ made yourself</td>
 <td>Open the file shown in the message yourself: keep a <code>*</code> line and no line starting with <code>!</code></td>
 </tr>
 <tr>
+<td>The assistant says it did not run the command because of characters in the path</td>
+<td>A folder or file name contains characters such as <code>'</code> <code>"</code> <code>$</code> or a backtick (a safety rule)</td>
+<td>Remove those characters from the name and ask again. This is an instruction to the AI, so also check the path if a command approval prompt appears</td>
+</tr>
+<tr>
 <td>Backup says “can’t back up this location” and refuses</td>
 <td>The target you gave is a sensitive location — a credential folder
 (<code>.ssh</code>/<code>.aws</code>) or a system folder (this is a
