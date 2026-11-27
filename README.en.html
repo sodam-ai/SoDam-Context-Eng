@@ -1048,6 +1048,8 @@ each one separately.</li>
 (<code>.sodamcontext/backups/</code>) as the source. Anything else is
 rejected — this prevents the content of an arbitrary file from
 accidentally being copied into your manual.</li>
+<li><strong>Backups are kept out of Git, and restore backs up first (added 2026-11-27):</strong>
+The backup folder gets its own <code>.gitignore</code> that excludes every file, and backup stops if that cannot be confirmed. Restore first backs up the current state and reports its path; it does nothing if that backup fails or the target is a link file. Backups already added to Git are not excluded, so check them yourself if <code>git ls-files .sodamcontext</code> prints anything. This tool does not check whether backups made by Harness are excluded from Git.</li>
 <li><strong>Backup target is validated too (added 2026-07-27):</strong>
 “Backup” also rejects sensitive targets (credential folders like
 <code>.ssh</code>/<code>.aws</code>, or system folders) before running —
@@ -1170,6 +1172,11 @@ a safety feature working correctly, not a bug)</td>
 <td>Use the backup path shown to you during
 <code>/sodam-context:treat</code> — don’t point restore at a file you
 made yourself</td>
+</tr>
+<tr>
+<td>Backup or restore stops because of the backup folder’s .gitignore</td>
+<td>The tool cannot confirm that the backup folder’s <code>.gitignore</code> excludes every file (a safety feature)</td>
+<td>Open the file shown in the message yourself: keep a <code>*</code> line and no line starting with <code>!</code></td>
 </tr>
 <tr>
 <td>Backup says “can’t back up this location” and refuses</td>
